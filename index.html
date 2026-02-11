@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine's Day</title>
+
+<style>
+body{
+margin:0;
+font-family: Arial;
+text-align:center;
+background: linear-gradient(45deg,#ff758c,#ff7eb3);
+color:white;
+overflow:hidden;
+}
+
+.container{
+margin-top:120px;
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+border:none;
+border-radius:25px;
+font-size:18px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+}
+
+.quote{
+font-size:20px;
+margin:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Happy Valentine's Day Baby 💗</h1>
+
+<p class="quote">"Every love story is beautiful, but ours is my favorite."</p>
+<p class="quote">"You are my today and all of my tomorrows."</p>
+<p class="quote">"Swapna ❤️ Amal — Forever."</p>
+
+<button onclick="playMusic()">Hear Me 🎶</button>
+<br>
+<button onclick="nextPage()">Next ➜</button>
+</div>
+
+<audio id="music" loop>
+<source src="amal.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function playMusic(){
+document.getElementById("music").play();
+}
+
+function nextPage(){
+window.location.href="page2.html";
+}
+</script>
+
+</body>
+</html>

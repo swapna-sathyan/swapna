@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love Chat</title>
+
+<style>
+body{
+margin:0;
+font-family: Arial;
+background:#e5ddd5;
+overflow:hidden;
+}
+
+.chat{
+max-width:400px;
+margin:20px auto;
+background:white;
+border-radius:15px;
+padding:15px;
+height:600px;
+overflow:auto;
+}
+
+.header{
+background:#075E54;
+color:white;
+padding:10px;
+border-radius:15px 15px 0 0;
+text-align:left;
+}
+
+.msg{
+padding:10px;
+margin:10px;
+border-radius:10px;
+max-width:70%;
+display:none;
+}
+
+.left{
+background:#eee;
+}
+
+.right{
+background:#dcf8c6;
+margin-left:auto;
+}
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:30px;
+border-radius:20px;
+display:none;
+text-align:center;
+z-index:10;
+}
+
+.sparkle{
+position:fixed;
+width:5px;
+height:5px;
+background:white;
+border-radius:50%;
+animation:spark 2s linear infinite;
+}
+
+@keyframes spark{
+0%{transform:translateY(0);}
+100%{transform:translateY(-800px);}
+}
+
+.petal{
+position:fixed;
+top:-20px;
+width:15px;
+height:15px;
+background:pink;
+border-radius:50%;
+opacity:0.7;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(800px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat">
+
+<div class="header">
+Amal ❤️ (Online)
+</div>
+
+<div id="m1" class="msg left">Hey pudu,kudaakki,ponnu,cham,podi 💗</div>
+<div id="m2" class="msg right">Hi ponnuuuuu ❤️</div>
+<div id="m3" class="msg left">Happy Valentine's Day my  baby</div>
+<div id="m4" class="msg right">njn mindilla</div>
+<div id="m5" class="msg left">ee cheenja sobhavan njn maattilla 💞</div>
+<div id="m6" class="msg right">ith maatteellel njn pinne mindulatta 💞</div>
+<div id="m7" class="msg left">ethre oke ptrnjalum iyy vere aahlde avanath ikk ishtalla 💞</div>
+<div id="m8" class="msg right">prnja mathram pora .njn iniyum negative adikkum venel sahichu 💞</div>
+<div id="m9" class="msg left">nna okay ore ummaat💞</div>
+<div id="m10" class="msg right">love u kudu 💞</div>
+
+</div>
+
+<div id="popup" class="popup">
+<h2>💌 Love Letter</h2>
+<p>amal, you are my heart, vaazhv thodangum idam ni thaane, vaanam mudiyum idam ni thaane.  
+Forever yours — swapna ❤️</p>
+</div>
+
+<script>
+
+// Messages auto appear
+let msgs=["m1","m2","m3","m4","m5","m6","m7","m8","m9","m10"];
+msgs.forEach((id,i)=>{
+setTimeout(()=>{
+document.getElementById(id).style.display="block";
+vibrate();
+},2000*i);
+});
+
+// Popup open
+setTimeout(()=>{
+document.getElementById("popup").style.display="block";
+createPetals();
+createSparkles();
+vibrate();
+},12000);
+
+// Vibration
+function vibrate(){
+if(navigator.vibrate){
+navigator.vibrate(200);
+}
+}
+
+// Rose petals
+function createPetals(){
+for(let i=0;i<20;i++){
+let p=document.createElement("div");
+p.className="petal";
+p.style.left=Math.random()*100+"%";
+p.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(p);
+}
+}
+
+// Sparkles
+function createSparkles(){
+for(let i=0;i<30;i++){
+let s=document.createElement("div");
+s.className="sparkle";
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+document.body.appendChild(s);
+}
+}
+
+</script>
+
+</body>
+</html>
